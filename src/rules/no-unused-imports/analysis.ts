@@ -67,21 +67,7 @@ const collectUsedIdentifiers = (node: Node): Set<string> => {
   return ids;
 };
 
-/**
- * Analyses the given Java source code and returns information about each unused import.
- * The results are sorted in reverse source order (highest node start index first) so that
- * callers applying fixes via string-slicing can do so without index shifting.
- *
- * @param content Java source code to analyse
- * @param parser  An initialised tree-sitter {@link Parser} configured with the Java grammar
- * @returns An array of {@link UnusedImportInfo} objects, sorted by descending node start index
- */
-export const findUnusedImports = (content: string, parser: Parser): UnusedImportInfo[] => {
-  const tree = parser.parse(content);
-  if (!tree) return [];
-
-  const root = tree.rootNode;
-
+const unusedImportsOf = (root: Node, content: string): UnusedImportInfo[] => {
   const importNodes: Node[] = [];
   for (let i = 0; i < root.childCount; i++) {
     const child = root.child(i)!;
@@ -137,4 +123,26 @@ export const findUnusedImports = (content: string, parser: Parser): UnusedImport
   result.sort((a, b) => b.nodeStartIndex - a.nodeStartIndex);
 
   return result;
+};
+
+/**
+ * Analyses the given Java source code and returns information about each unused import.
+ * The results are sorted in reverse source order (highest node start index first) so that
+ * callers applying fixes via string-slicing can do so without index shifting.
+ *
+ * @param content Java source code to analyse
+ * @param parser  An initialised tree-sitter {@link Parser} configured with the Java grammar
+ * @returns An array of {@link UnusedImportInfo} objects, sorted by descending node start index
+ */
+export const findUnusedImports = (content: string, parser: Parser): UnusedImportInfo[] => {
+  const tree = parser.parse(content);
+  if (!tree) return [];
+
+  try {
+    return unusedImportsOf(tree.rootNode, content);
+  } finally {
+    // A tree is in the memory of the WebAssembly module, which the garbage collector does not free: kept, the memory grew by
+    // each file until the module aborted, after thousands of them in one process.
+    tree.delete();
+  }
 };
