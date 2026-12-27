@@ -35,7 +35,7 @@
     "test": "exnode --forbid-only --coverage"
   },
   "dependencies": {
-    "web-tree-sitter": "^0.26.8"
+    "web-tree-sitter": "^0.27.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -48,7 +48,7 @@
     "jiti": "^2.6.1",
     "prettier": "^3.8.1",
     "prettier-plugin-packagejson": "^3.0.2",
-    "tree-sitter-java-orchard": "0.5.23",
+    "tree-sitter-java-orchard": "0.5.25",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.58.0"
   },
