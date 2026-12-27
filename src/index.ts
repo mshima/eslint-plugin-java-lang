@@ -2,9 +2,9 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Linter } from 'eslint';
 
-import { parse as javaParser } from './java-parser.js';
-import { javaProcessor } from './processor.js';
-import { noUnusedImports } from './rules/no-unused-imports/index.js';
+import { parse as javaParser } from './java-parser.ts';
+import { javaProcessor } from './processor.ts';
+import { noUnusedImports } from './rules/no-unused-imports/index.ts';
 
 const name = 'eslint-plugin-java-lang';
 const packageJsonPath = fileURLToPath(import.meta.resolve('../package.json'));

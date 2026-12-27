@@ -1,8 +1,8 @@
 import { RuleTester } from 'eslint';
-import { describe, it } from 'vitest';
+import { describe, it } from 'expect-node';
 
 import { parse as javaParser } from '../../java-parser.ts';
-import { noUnusedImports } from './index.js';
+import { noUnusedImports } from './index.ts';
 
 const ruleTester = new RuleTester({
   // Use the java-lint parser so that ESLint can load .java-like source.

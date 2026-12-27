@@ -1,7 +1,7 @@
 import type { Rule } from 'eslint';
 
-import { parser } from '../../processor.js';
-import { findUnusedImports } from './analysis.js';
+import { parser } from '../../processor.ts';
+import { findUnusedImports } from './analysis.ts';
 
 /**
  * ESLint rule that reports (and auto-fixes) unused Java import declarations.

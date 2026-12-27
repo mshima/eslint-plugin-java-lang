@@ -32,7 +32,7 @@
     "lint": "eslint . --fix",
     "prepare": "npm run build",
     "pretest": "eslint && prettier . --check",
-    "test": "vitest run --coverage"
+    "test": "exnode --forbid-only --coverage"
   },
   "dependencies": {
     "web-tree-sitter": "^0.26.8"
@@ -41,17 +41,16 @@
     "@eslint/js": "^10.0.1",
     "@tsconfig/node22": "^22.0.5",
     "@types/node": "^26.0.0",
-    "@vitest/coverage-v8": "^5.0.3",
     "cpy-cli": "^7.0.0",
     "eslint": "^10.1.0",
+    "expect-node": "^0.7.1",
     "globals": "^17.4.0",
     "jiti": "^2.6.1",
     "prettier": "^3.8.1",
     "prettier-plugin-packagejson": "^3.0.2",
     "tree-sitter-java-orchard": "0.5.23",
     "typescript": "~6.0.2",
-    "typescript-eslint": "^8.58.0",
-    "vitest": "^5.0.3"
+    "typescript-eslint": "^8.58.0"
   },
   "peerDependencies": {
     "eslint": ">=9"
