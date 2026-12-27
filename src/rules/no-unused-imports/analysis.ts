@@ -13,20 +13,6 @@ export interface UnusedImportInfo {
   name: string;
 }
 
-const getLastIdentifier = (node: Node): string | null => {
-  if (node.type === 'identifier') return node.text;
-  let lastId: string | null = null;
-  for (let i = 0; i < node.childCount; i++) {
-    const child = node.child(i)!;
-    if (child.type === 'identifier') {
-      lastId = child.text;
-    } else if (child.type === 'scoped_identifier') {
-      lastId = getLastIdentifier(child);
-    }
-  }
-  return lastId;
-};
-
 const getAllIdentifiers = (node: Node): string[] => {
   if (node.type === 'identifier') return [node.text];
   const ids: string[] = [];
@@ -37,18 +23,9 @@ const getAllIdentifiers = (node: Node): string[] => {
 };
 
 const getPackageName = (root: Node): string | null => {
-  for (let i = 0; i < root.childCount; i++) {
-    const child = root.child(i)!;
-    if (child.type === 'package_declaration') {
-      for (let j = 0; j < child.childCount; j++) {
-        const c = child.child(j)!;
-        if (c.type === 'scoped_identifier' || c.type === 'identifier') {
-          return c.text;
-        }
-      }
-    }
-  }
-  return null;
+  const declaration = root.children.find((child) => child?.type === 'package_declaration');
+  const name = declaration?.children.find((child) => child && ['scoped_identifier', 'identifier'].includes(child.type));
+  return name?.text ?? null;
 };
 
 const collectUsedIdentifiers = (node: Node): Set<string> => {
@@ -98,10 +75,9 @@ const unusedImportsOf = (root: Node, content: string): UnusedImportInfo[] => {
 
     if (isWildcard || !scopedId) continue;
 
-    const lastIdentifier = getLastIdentifier(scopedId);
-    if (!lastIdentifier) continue;
-
-    const importPackage = getAllIdentifiers(scopedId).slice(0, -1).join('.');
+    const identifiers = getAllIdentifiers(scopedId);
+    const lastIdentifier = identifiers.at(-1)!;
+    const importPackage = identifiers.slice(0, -1).join('.');
 
     if (!usedIdentifiers.has(lastIdentifier) || importPackage === filePackage) {
       let fixStartIndex = importNode.startIndex;

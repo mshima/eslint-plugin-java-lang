@@ -33,7 +33,8 @@ export interface ProgramNode {
  */
 export const parse = (code: string): ProgramNode => {
   const lines = code.split('\n');
-  const lastLine = lines.at(-1) ?? '';
+  // A text always has a line, an empty one too.
+  const lastLine = lines.at(-1)!;
   return {
     type: 'Program',
     body: [],

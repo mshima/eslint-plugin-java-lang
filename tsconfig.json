@@ -8,6 +8,8 @@
     "module": "Node16",
     "declaration": true,
     "moduleResolution": "Node16",
+    "rewriteRelativeImportExtensions": true,
+    "erasableSyntaxOnly": true,
     "types": ["node"]
   }
 }
